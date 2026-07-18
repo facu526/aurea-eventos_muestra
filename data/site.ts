@@ -1,4 +1,5 @@
 export const experienceYears = 15;
+export const instagramHandle = "@aurea.eventos.muestra";
 
 export const environmentImages = [
   {

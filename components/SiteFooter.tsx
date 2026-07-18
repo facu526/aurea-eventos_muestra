@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { instagramHandle } from "@/data/site";
 
 export function SiteFooter() {
   return (
@@ -27,7 +28,7 @@ export function SiteFooter() {
           <a href="https://wa.me/5491155552800" target="_blank" rel="noreferrer">WhatsApp · +54 9 11 5555 2800</a>
           <a href="tel:+541155552800">Teléfono · (011) 5555 2800</a>
           <a href="mailto:hola@aureaeventos.com.ar">hola@aureaeventos.com.ar</a>
-          <a href="https://instagram.com/aurea.eventos" target="_blank" rel="noreferrer">Instagram · @aurea.eventos</a>
+          <p>Instagram · {instagramHandle}</p>
         </div>
 
         <div className="footer-column">

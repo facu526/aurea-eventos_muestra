@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { instagramHandle } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -53,9 +54,7 @@ export default function ContactoPage() {
                 </div>
                 <div>
                   <span>Instagram</span>
-                  <a href="https://instagram.com/aurea.eventos" target="_blank" rel="noreferrer">
-                    @aurea.eventos
-                  </a>
+                  <p>{instagramHandle}</p>
                 </div>
                 <div>
                   <span>Ubicación</span>
