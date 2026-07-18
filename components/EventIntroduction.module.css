@@ -1,0 +1,159 @@
+.section {
+  height: auto;
+  min-height: 0;
+  padding-block: 6rem;
+  background: var(--warm-white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr);
+  align-items: center;
+  gap: 4.5rem;
+}
+
+.mediaReveal,
+.content {
+  min-width: 0;
+}
+
+.media {
+  aspect-ratio: 4 / 5;
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.media:hover img {
+  transform: scale(1.025);
+}
+
+.reverse .mediaReveal {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.reverse .content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.content :global(.section-eyebrow) {
+  margin: 0 0 1.5rem;
+}
+
+.content h2 {
+  max-width: 48rem;
+  margin: 0;
+  overflow: visible;
+  color: var(--petrol);
+  font-size: clamp(3rem, 4.8vw, 5.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.description {
+  max-width: 42rem;
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.items {
+  margin-top: 2.5rem;
+  border-top: 1px solid rgb(8 10 9 / 18%);
+}
+
+.items > div {
+  border-bottom: 1px solid rgb(8 10 9 / 18%);
+}
+
+.item {
+  padding-block: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--petrol);
+}
+
+.item span {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+}
+
+.item i {
+  color: var(--clay);
+  font-style: normal;
+  transition: transform 240ms var(--ease);
+}
+
+.item:hover i {
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .grid,
+  .reverse {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .mediaReveal,
+  .reverse .mediaReveal {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .content,
+  .reverse .content {
+    max-width: 48rem;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .media {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (max-width: 650px) {
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .grid,
+  .reverse {
+    gap: 2.5rem;
+  }
+
+  .media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .content h2 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+    line-height: 1.02;
+  }
+
+  .description {
+    margin-top: 1.5rem;
+  }
+
+  .items {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media:hover img,
+  .item:hover i {
+    transform: none;
+  }
+}

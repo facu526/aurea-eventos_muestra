@@ -1,0 +1,111 @@
+.button {
+  position: fixed;
+  z-index: 80;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #080a09;
+  box-shadow: 0 0.8rem 2rem rgb(8 10 9 / 28%);
+  isolation: isolate;
+  transition: transform 240ms var(--ease), box-shadow 240ms ease;
+}
+
+.button::after {
+  position: absolute;
+  z-index: -1;
+  inset: -0.2rem;
+  border: 1px solid rgb(250 248 243 / 42%);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  animation: whatsapp-pulse 1.45s ease-out 0.8s 2;
+}
+
+.button:hover,
+.button:focus-visible {
+  color: #fff;
+  box-shadow: 0 1rem 2.6rem rgb(8 10 9 / 38%);
+  transform: scale(1.08);
+}
+
+.icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  transition: transform 240ms var(--ease);
+}
+
+.button:hover .icon,
+.button:focus-visible .icon {
+  transform: rotate(-7deg) scale(1.05);
+}
+
+.tooltip {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.25rem;
+  color: var(--warm-white);
+  background: var(--graphite);
+  box-shadow: 0 0.6rem 1.5rem rgb(8 10 9 / 20%);
+  font-size: 0.68rem;
+  font-weight: 650;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0.4rem);
+  transition: opacity 180ms ease, transform 220ms var(--ease);
+}
+
+.button:hover .tooltip,
+.button:focus-visible .tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes whatsapp-pulse {
+  0% { opacity: 0.65; transform: scale(0.96); }
+  100% { opacity: 0; transform: scale(1.28); }
+}
+
+@media (max-width: 650px) {
+  .button {
+    right: 1.125rem;
+    bottom: max(1.125rem, env(safe-area-inset-bottom));
+    width: 3.375rem;
+    height: 3.375rem;
+  }
+
+  .icon {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .tooltip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon,
+  .tooltip {
+    transition: none;
+  }
+
+  .button::after {
+    animation: none;
+  }
+
+  .button:hover,
+  .button:focus-visible,
+  .button:hover .icon,
+  .button:focus-visible .icon {
+    transform: none;
+  }
+}

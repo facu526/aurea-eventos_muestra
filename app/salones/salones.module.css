@@ -1,0 +1,366 @@
+.selectionSection {
+  height: auto;
+  min-height: 0;
+  padding-block: 6rem;
+  background: var(--warm-white);
+}
+
+.selectionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(19rem, 2fr);
+  align-items: center;
+  gap: 5rem;
+}
+
+.selectionHeading,
+.selectionDetail {
+  min-width: 0;
+}
+
+.selectionHeading :global(.section-eyebrow) {
+  margin: 0 0 1.5rem;
+}
+
+.selectionHeading h2 {
+  max-width: 58rem;
+  margin: 0;
+  overflow: visible;
+  color: var(--petrol);
+  font-size: clamp(3.5rem, 5.5vw, 6rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.selectionDetail > div:first-child p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.criteriaList {
+  margin-top: 2rem;
+  border-top: 1px solid rgb(8 10 9 / 18%);
+}
+
+.criteriaList > div {
+  border-bottom: 1px solid rgb(8 10 9 / 18%);
+}
+
+.criteriaList span {
+  padding-block: 0.95rem;
+  display: block;
+  color: var(--petrol);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+
+.proposalsSection {
+  height: auto;
+  min-height: 0;
+  padding-top: 5.5rem;
+  padding-bottom: 6rem;
+  color: var(--warm-white);
+  background: var(--petrol);
+}
+
+.proposalsHeading {
+  height: auto;
+  min-height: 0;
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.proposalsHeading h2 {
+  width: fit-content;
+  margin: 0 auto;
+  padding-bottom: 1rem;
+  position: relative;
+  color: #faf8f3;
+  font-family: var(--sans);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.proposalsHeading h2::after {
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  left: 12%;
+  height: 1px;
+  content: "";
+  background: color-mix(in srgb, var(--clay) 74%, transparent);
+}
+
+.proposalsGrid {
+  height: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.proposalsGrid > div {
+  min-width: 0;
+  min-height: 0;
+}
+
+.proposalsGrid :global(.salon-index-card) {
+  height: auto;
+}
+
+.proposalContent > p:first-child {
+  margin-top: 0;
+}
+
+.commonSection {
+  height: auto;
+  min-height: 0;
+  padding-block: 5.5rem;
+  background: var(--warm-white);
+}
+
+.commonHeading {
+  height: auto;
+  min-height: 0;
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.commonHeading h2 {
+  margin: 0;
+  color: var(--clay);
+  font-family: var(--sans);
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.commonHeading p {
+  margin: 1.25rem auto 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.commonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgb(8 10 9 / 18%);
+}
+
+.commonGrid > div {
+  min-width: 0;
+}
+
+.commonItem {
+  min-height: 8.5rem;
+  padding: 1.5rem;
+  border-right: 1px solid rgb(8 10 9 / 18%);
+  border-bottom: 1px solid rgb(8 10 9 / 18%);
+  transition: background 250ms ease, transform 250ms var(--ease);
+}
+
+.commonGrid > div:nth-child(3n) .commonItem {
+  border-right: 0;
+}
+
+.commonItem:hover {
+  background: var(--ivory);
+  transform: translateY(-2px);
+}
+
+.commonItem > span {
+  width: 2.5rem;
+  height: 2px;
+  display: block;
+  background: var(--clay);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
+}
+
+.commonGrid > :global(.reveal.is-hidden) .commonItem > span {
+  transform: scaleX(0);
+}
+
+.commonItem p {
+  max-width: 18rem;
+  margin: 1.35rem 0 0;
+  color: var(--petrol);
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.closingSection {
+  position: relative;
+  isolation: isolate;
+  height: auto;
+  min-height: 30rem;
+  padding: 6.5rem 1.5rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--warm-white);
+  background: var(--deep-green);
+}
+
+.closingMedia {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.closingImage {
+  object-fit: cover;
+  transform: scale(1.025);
+  animation: closing-image-drift 16s ease-in-out infinite alternate;
+}
+
+.closingOverlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(8 10 9 / 65%), rgb(8 10 9 / 86%)),
+    linear-gradient(90deg, rgb(8 10 9 / 32%), transparent 52%, rgb(8 10 9 / 32%));
+}
+
+.closingContent {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.closingContent :global(.section-eyebrow) {
+  margin: 0 0 1.5rem;
+}
+
+.closingContent h2 {
+  max-width: 61rem;
+  margin: 0;
+  overflow: visible;
+  font-size: clamp(3rem, 5.8vw, 5.6rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.closingText {
+  max-width: 39rem;
+  margin: 1.5rem auto 0;
+  color: rgb(250 248 243 / 78%);
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.closingButton {
+  margin-top: 2rem;
+}
+
+.closingButton span {
+  display: inline-block;
+  transition: transform 240ms var(--ease);
+}
+
+.closingButton:hover span,
+.closingButton:focus-visible span {
+  transform: translate(2px, -2px);
+}
+
+@keyframes closing-image-drift {
+  from { transform: scale(1.025); }
+  to { transform: scale(1.055); }
+}
+
+@media (max-width: 900px) {
+  .selectionSection,
+  .proposalsSection,
+  .commonSection {
+    padding-block: 4.5rem;
+  }
+
+  .selectionGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .selectionDetail {
+    max-width: 42rem;
+  }
+
+  .proposalsGrid,
+  .commonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .commonGrid > div .commonItem {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .selectionSection,
+  .proposalsSection,
+  .commonSection {
+    padding-block: 3.5rem;
+  }
+
+  .selectionGrid {
+    gap: 2rem;
+  }
+
+  .selectionHeading h2 {
+    font-size: clamp(3rem, 13vw, 4rem);
+    line-height: 1;
+  }
+
+  .proposalsHeading,
+  .commonHeading {
+    margin-bottom: 3rem;
+  }
+
+  .proposalsHeading h2,
+  .commonHeading h2 {
+    font-size: clamp(2rem, 10vw, 2.7rem);
+  }
+
+  .commonItem {
+    min-height: 0;
+    padding: 1.35rem 0.4rem;
+  }
+
+  .closingSection {
+    min-height: 23.75rem;
+    padding: 4.5rem 1rem;
+  }
+
+  .closingContent h2 {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+    line-height: 1;
+  }
+
+  .closingButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closingImage {
+    animation: none;
+    transform: none;
+  }
+
+  .commonItem:hover,
+  .closingButton:hover span,
+  .closingButton:focus-visible span {
+    transform: none;
+  }
+}
